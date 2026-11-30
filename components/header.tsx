@@ -5,11 +5,12 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
 const navItems = [
-  { href: "/#services", label: "SERVICES" },
-  { href: "/#work", label: "WORK" },
-  { href: "/#about", label: "ABOUT" },
-  { href: "/#process", label: "PROCESS" },
-  { href: "/contact", label: "CONTACT" },
+  { href: "/#services", label: "SERVICES", external: false },
+  { href: "/#work", label: "WORK", external: false },
+  { href: "https://omoro-web-catalog.vercel.app", label: "CATALOG", external: true },
+  { href: "/#about", label: "ABOUT", external: false },
+  { href: "/#process", label: "PROCESS", external: false },
+  { href: "/contact", label: "CONTACT", external: false },
 ];
 
 export function Header() {
@@ -40,9 +41,15 @@ export function Header() {
 
         <nav className="hidden items-center gap-7 text-[11px] font-medium uppercase tracking-[0.2em] text-black/70 md:flex">
           {navItems.map((item) => (
+            item.external ? (
+              <a key={item.href} href={item.href} target="_blank" rel="noreferrer" className="transition hover:text-black">
+                {item.label}
+              </a>
+            ) : (
             <Link key={item.href} href={item.href} className="transition hover:text-black">
               {item.label}
             </Link>
+            )
           ))}
           <Link href="/contact" className="inline-flex items-center gap-2 border border-black bg-black px-3 py-2 text-[10px] uppercase tracking-[0.2em] text-white transition hover:bg-white hover:text-black">
             START A PROJECT ↗
@@ -77,9 +84,15 @@ export function Header() {
         <div className="border-t border-black/10 bg-[#f5f3ee] md:hidden">
           <nav className="mx-auto flex max-w-[1440px] flex-col gap-4 px-4 py-5 text-[11px] font-medium uppercase tracking-[0.2em] text-black/80">
             {navItems.map((item) => (
-              <Link key={item.href} href={item.href} onClick={() => setIsOpen(false)} className="py-1">
-                {item.label}
-              </Link>
+              item.external ? (
+                <a key={item.href} href={item.href} target="_blank" rel="noreferrer" onClick={() => setIsOpen(false)} className="py-1">
+                  {item.label}
+                </a>
+              ) : (
+                <Link key={item.href} href={item.href} onClick={() => setIsOpen(false)} className="py-1">
+                  {item.label}
+                </Link>
+              )
             ))}
             <a href="https://omoro.co" target="_blank" rel="noreferrer" className="mt-2 inline-flex items-center gap-2 text-black">
               OMORO ↗

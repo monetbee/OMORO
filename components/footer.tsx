@@ -1,11 +1,12 @@
 import Link from "next/link";
 
 const footerLinks = [
-  { href: "/#services", label: "SERVICES" },
-  { href: "/#work", label: "WORK" },
-  { href: "/#about", label: "ABOUT" },
-  { href: "/#process", label: "PROCESS" },
-  { href: "/contact", label: "CONTACT" },
+  { href: "/#services", label: "SERVICES", external: false },
+  { href: "/#work", label: "WORK", external: false },
+  { href: "https://omoro-web-catalog.vercel.app", label: "CATALOG", external: true },
+  { href: "/#about", label: "ABOUT", external: false },
+  { href: "/#process", label: "PROCESS", external: false },
+  { href: "/contact", label: "CONTACT", external: false },
 ];
 
 export function Footer() {
@@ -21,9 +22,15 @@ export function Footer() {
           <div className="flex flex-col gap-8 border-t border-white/10 pt-8 md:flex-row md:items-end md:justify-between">
             <nav className="flex flex-wrap gap-x-6 gap-y-3 text-[11px] font-medium uppercase tracking-[0.2em] text-white/65">
               {footerLinks.map((item) => (
-                <Link key={item.href} href={item.href} className="transition hover:text-white">
-                  {item.label}
-                </Link>
+                item.external ? (
+                  <a key={item.href} href={item.href} target="_blank" rel="noreferrer" className="transition hover:text-white">
+                    {item.label}
+                  </a>
+                ) : (
+                  <Link key={item.href} href={item.href} className="transition hover:text-white">
+                    {item.label}
+                  </Link>
+                )
               ))}
             </nav>
 

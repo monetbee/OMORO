@@ -21,7 +21,7 @@ const organizationStructuredData = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://example.com"),
+  metadataBase: new URL("https://omoro-liart.vercel.app"),
   title: {
     default: "OMORO WEB — DESIGN. DEVELOP. LAUNCH.",
     template: "%s | OMORO WEB",

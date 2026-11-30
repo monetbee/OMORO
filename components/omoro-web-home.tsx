@@ -120,6 +120,48 @@ export function OmoroWebHome() {
         </div>
       </section>
 
+      <section className="mx-auto max-w-[1280px] px-4 py-20 sm:px-6 lg:px-8">
+        <div className="grid overflow-hidden rounded-[32px] border border-black bg-[#111] text-white lg:grid-cols-[1.15fr_0.85fr]">
+          <div className="flex min-h-[420px] flex-col justify-between p-6 sm:p-8 lg:p-12">
+            <div>
+              <p className="text-[10px] font-medium uppercase tracking-[0.24em] text-white/55">DESIGN CATALOG</p>
+              <h2 className="mt-5 max-w-3xl text-5xl font-black uppercase leading-[0.88] tracking-[-0.08em] sm:text-7xl lg:text-[7rem]">
+                THE INTERNET DOESN&apos;T HAVE TO BE BORING.
+              </h2>
+            </div>
+            <a
+              href="https://omoro-web-catalog.vercel.app"
+              target="_blank"
+              rel="noreferrer"
+              className="mt-10 inline-flex w-fit items-center justify-center border border-white px-5 py-3 text-[10px] font-medium uppercase tracking-[0.22em] text-white transition hover:bg-white hover:text-black"
+            >
+              EXPLORE OUR DESIGN CATALOG ↗
+            </a>
+          </div>
+          <div className="grid grid-cols-2 border-l border-white/15">
+            {[
+              ["001", "BRUTALISM", "brutalism"],
+              ["002", "QUIET LUXURY", "luxury"],
+              ["003", "POP CULTURE", "pop"],
+              ["004", "FUTURISM", "futurism"],
+              ["005", "ARTISTIC", "artistic"],
+              ["006", "CINEMATIC", "cinematic"],
+            ].map(([number, title, slug]) => (
+              <a
+                key={number}
+                href={`https://omoro-web-catalog.vercel.app/concept-${slug}.html`}
+                target="_blank"
+                rel="noreferrer"
+                className="flex aspect-square flex-col justify-between border-b border-r border-white/15 p-4 transition hover:bg-white hover:text-black"
+              >
+                <span className="text-[9px] font-medium tracking-[0.18em] text-current/55">{number}</span>
+                <span className="text-sm font-black uppercase tracking-[0.12em]">{title}</span>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <section id="about" className="mx-auto max-w-[1280px] px-4 py-20 sm:px-6 lg:px-8">
         <div className="rounded-[32px] border border-black/10 bg-[#f3f0eb] p-6 sm:p-8 lg:p-12">
           <div className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-end">
