@@ -3,7 +3,7 @@ import Link from "next/link";
 const footerLinks = [
   { href: "/#services", label: "SERVICES", external: false },
   { href: "/#work", label: "WORK", external: false },
-  { href: "https://omoro-web-catalog.vercel.app", label: "CATALOG", external: true },
+  { href: "https://monetbee.github.io/omoro-web-catalog/", label: "CATALOG", external: true },
   { href: "/#about", label: "ABOUT", external: false },
   { href: "/#process", label: "PROCESS", external: false },
   { href: "/contact", label: "CONTACT", external: false },

@@ -130,7 +130,7 @@ export function OmoroWebHome() {
               </h2>
             </div>
             <a
-              href="https://omoro-web-catalog.vercel.app"
+              href="https://monetbee.github.io/omoro-web-catalog/"
               target="_blank"
               rel="noreferrer"
               className="mt-10 inline-flex w-fit items-center justify-center border border-white px-5 py-3 text-[10px] font-medium uppercase tracking-[0.22em] text-white transition hover:bg-white hover:text-black"
@@ -149,7 +149,7 @@ export function OmoroWebHome() {
             ].map(([number, title, slug]) => (
               <a
                 key={number}
-                href={`https://omoro-web-catalog.vercel.app/concept-${slug}.html`}
+                href={`https://monetbee.github.io/omoro-web-catalog/concept-${slug}.html`}
                 target="_blank"
                 rel="noreferrer"
                 className="flex aspect-square flex-col justify-between border-b border-r border-white/15 p-4 transition hover:bg-white hover:text-black"
